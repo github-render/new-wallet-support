@@ -1,0 +1,22 @@
+{
+  "license": "proprietary",
+  "require": {
+    "slim/psr7": "^1.7",
+    "slim/slim": "^4.12.0",
+    "vlucas/phpdotenv": "^5.6.0",
+    "phpmailer/phpmailer": "^6.9.3",
+    "illuminate/events": "^10.40.0",
+    "illuminate/database": "^10.40.0",
+    "illuminate/pagination": "^10.40.0"
+  },
+  "require-dev": {
+    "fakerphp/faker": "^1.23.1",
+    "robmorgan/phinx": "0.16.3"
+  },
+  "autoload": {
+    "psr-4": {
+      "Server\\": "server",
+      "Database\\": "database"
+    }
+  }
+}

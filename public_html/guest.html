@@ -1,0 +1,1022 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Support</title>
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --bg: rgb(8, 13, 27);
+        --page: rgb(3, 6, 15);
+        --text: #f7f9fa;
+        --muted: #c9cfdd;
+        --line: #323c52;
+        --accent: #4db5ff;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background: var(--page);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      .nav {
+        position: sticky;
+        top: 0;
+        z-index: 50;
+        background: rgba(3, 6, 15, 0.85);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .nav-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 12px 32px;
+      }
+
+      .nav-brand {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        color: var(--text);
+        text-decoration: none;
+      }
+
+      .nav-brand img {
+        display: block;
+        height: 36px;
+        width: auto;
+      }
+
+      .nav-title {
+        font-size: 18px;
+        font-weight: 550;
+        line-height: normal;
+        letter-spacing: -0.09px;
+      }
+
+      .nav-links {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .nav-link {
+        padding: 8px 14px;
+        border-radius: 999px;
+        color: var(--muted);
+        font-size: 14px;
+        font-weight: 550;
+        text-decoration: none;
+        transition: color 0.2s ease, background 0.2s ease;
+      }
+
+      .nav-link:hover {
+        color: var(--text);
+        background: rgba(247, 249, 250, 0.06);
+      }
+
+      .nav-cta {
+        padding: 8px 16px;
+        border-radius: 999px;
+        background: var(--accent);
+        color: rgb(3, 6, 15);
+        font-size: 14px;
+        font-weight: 600;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+      }
+
+      .nav-cta:hover {
+        opacity: 0.9;
+      }
+
+      .nav a:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      /* ---------- Landing sections ---------- */
+
+      .section {
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 72px 32px;
+      }
+
+      .eyebrow-heading {
+        margin: 0;
+        font-size: 32px;
+        font-weight: 600;
+        line-height: 1.1;
+        letter-spacing: -0.5px;
+        text-align: center;
+      }
+
+      /* Hero */
+      .hero {
+        text-align: center;
+      }
+
+      .hero h1 {
+        margin: 0;
+        font-size: 40px;
+        font-weight: 600;
+        line-height: 1.08;
+        letter-spacing: -0.6px;
+      }
+
+      .hero-sub {
+        margin: 14px 0 0;
+        font-size: 18px;
+        color: var(--muted);
+      }
+
+      .hero-img {
+        display: block;
+        width: 100%;
+        max-width: 440px;
+        height: auto;
+        margin: 40px auto 8px;
+      }
+
+      .features {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 28px;
+        margin-top: 40px;
+        text-align: left;
+      }
+
+      .feature {
+        border-top: 1px solid var(--line);
+        padding-top: 18px;
+      }
+
+      .feature h3 {
+        margin: 0 0 8px;
+        font-size: 17px;
+        font-weight: 600;
+        line-height: 1.25;
+      }
+
+      .feature p {
+        margin: 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      /* Onchain light band */
+      .band-light {
+        background: #eef1fc;
+        color: #0b1020;
+      }
+
+      .band-light .onchain-img {
+        display: block;
+        width: 100%;
+        max-width: 420px;
+        height: auto;
+        margin: 0 auto 40px;
+      }
+
+      .band-light .feature {
+        border-top-color: #cfd5ee;
+      }
+
+      .band-light .feature p {
+        color: #5b6178;
+      }
+
+      /* Products */
+      .product-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 20px;
+      }
+
+      .product-card {
+        position: relative;
+        overflow: hidden;
+        min-height: 190px;
+        padding: 28px;
+        border-radius: 16px;
+        background: #101726;
+        border: 1px solid var(--line);
+      }
+
+      .product-card img {
+        position: absolute;
+        right: 0;
+        top: 50%;
+        transform: translateY(-50%);
+        height: 150%;
+        width: auto;
+        pointer-events: none;
+      }
+
+      .pc-text {
+        position: relative;
+        z-index: 1;
+        max-width: 58%;
+      }
+
+      .pc-text h3 {
+        margin: 0 0 10px;
+        font-size: 22px;
+        font-weight: 600;
+      }
+
+      .pc-text p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      .levelup {
+        position: relative;
+        margin-top: 20px;
+        border-radius: 16px;
+        overflow: hidden;
+      }
+
+      .levelup img {
+        display: block;
+        width: 100%;
+        height: auto;
+      }
+
+      .lu-text {
+        position: absolute;
+        top: 50%;
+        left: 0;
+        transform: translateY(-50%);
+        max-width: 46%;
+        padding: 0 40px;
+        color: #f7f9fa;
+      }
+
+      .lu-text h3 {
+        margin: 0 0 10px;
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .lu-text p {
+        margin: 0;
+        font-size: 15px;
+        line-height: 1.5;
+        color: #c9cfdd;
+      }
+
+      /* Wealth */
+      .ratings {
+        display: flex;
+        justify-content: center;
+        flex-wrap: wrap;
+        gap: 48px;
+        margin-top: 28px;
+      }
+
+      .rating {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .rating .score {
+        font-size: 24px;
+        font-weight: 600;
+      }
+
+      .rating .stars {
+        font-size: 13px;
+        color: var(--accent);
+        letter-spacing: 2px;
+      }
+
+      .rating .rlabel {
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .wealth-cards {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 20px;
+        margin-top: 48px;
+      }
+
+      .wealth-card {
+        display: flex;
+        flex-direction: column;
+        min-height: 260px;
+        padding: 26px;
+        border-radius: 16px;
+        border: 1px solid var(--line);
+        background: linear-gradient(180deg, #101726 0%, #0a0f1c 100%);
+      }
+
+      .wealth-card .wc-icon {
+        color: var(--muted);
+        margin-bottom: 20px;
+      }
+
+      .wealth-card .wc-icon svg {
+        width: 26px;
+        height: 26px;
+      }
+
+      .wealth-card h3 {
+        margin: 0;
+        font-size: 26px;
+        font-weight: 600;
+        line-height: 1.15;
+      }
+
+      .wealth-card p {
+        margin: auto 0 0;
+        font-size: 14px;
+        line-height: 1.5;
+        color: var(--muted);
+      }
+
+      @media (max-width: 1023px) {
+        .features {
+          grid-template-columns: repeat(2, 1fr);
+        }
+
+        .wealth-cards {
+          grid-template-columns: 1fr;
+        }
+      }
+
+      @media (max-width: 720px) {
+        .section {
+          padding: 56px 24px;
+        }
+
+        .hero h1 {
+          font-size: 30px;
+        }
+
+        .eyebrow-heading {
+          font-size: 26px;
+        }
+
+        .features {
+          grid-template-columns: 1fr;
+        }
+
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .pc-text {
+          max-width: 62%;
+        }
+
+        .lu-text {
+          max-width: 60%;
+          padding: 0 24px;
+        }
+
+        .lu-text h3 {
+          font-size: 18px;
+        }
+
+        .lu-text p {
+          font-size: 12px;
+        }
+      }
+
+      .panel {
+        background: var(--bg);
+        border-radius: 32px 32px 0 0;
+        overflow: hidden;
+        padding-top: 32px;
+      }
+
+      .panel-inner {
+        display: flex;
+        flex-direction: column;
+        gap: 32px;
+        max-width: 1280px;
+        margin: 0 auto;
+        padding: 64px 32px;
+      }
+
+      .heading {
+        margin: 0;
+        font-size: 18px;
+        font-weight: 550;
+        line-height: normal;
+        letter-spacing: -0.09px;
+      }
+
+      .faq {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .faq-item {
+        border-bottom: 1px solid var(--line);
+      }
+
+      .faq-trigger {
+        display: flex;
+        width: 100%;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 12px 0;
+        background: none;
+        border: 0;
+        color: inherit;
+        font: inherit;
+        text-align: left;
+        cursor: pointer;
+        border-radius: 8px;
+      }
+
+      .faq-item:first-child .faq-trigger {
+        padding-top: 0;
+      }
+
+      .faq-trigger:hover {
+        opacity: 0.9;
+      }
+
+      .faq-trigger:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 4px;
+      }
+
+      .faq-question {
+        flex: 1;
+        margin: 0;
+        font-size: 18px;
+        font-weight: 550;
+        line-height: normal;
+        letter-spacing: -0.09px;
+      }
+
+      .faq-icon {
+        flex: none;
+        position: relative;
+        width: 16px;
+        height: 16px;
+      }
+
+      .faq-icon::before,
+      .faq-icon::after {
+        content: "";
+        position: absolute;
+        top: 50%;
+        left: 0;
+        width: 100%;
+        height: 1.5px;
+        background: var(--text);
+        transform: translateY(-50%);
+        transition: transform 0.3s ease-in-out, opacity 0.3s ease-in-out;
+      }
+
+      .faq-icon::after {
+        transform: translateY(-50%) rotate(90deg);
+      }
+
+      .faq-trigger[aria-expanded="true"] .faq-icon::after {
+        transform: translateY(-50%) rotate(0deg);
+        opacity: 0;
+      }
+
+      .faq-panel {
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.3s ease-in-out;
+      }
+
+      .faq-trigger[aria-expanded="true"] + .faq-panel {
+        grid-template-rows: 1fr;
+      }
+
+      .faq-panel > div {
+        overflow: hidden;
+      }
+
+      .faq-answer {
+        padding: 16px 0 24px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 155%;
+        color: var(--muted);
+      }
+
+      .faq-answer p {
+        margin: 0 0 12px;
+      }
+
+      .faq-answer p:last-child {
+        margin-bottom: 0;
+      }
+
+      .faq-answer ul,
+      .faq-answer ol {
+        margin: 0 0 12px;
+        padding-left: 20px;
+      }
+
+      .faq-answer li {
+        margin-bottom: 8px;
+      }
+
+      .faq-answer strong {
+        color: var(--text);
+        font-weight: 600;
+      }
+
+      .faq-footer {
+        margin-top: 32px;
+        font-size: 18px;
+        font-weight: 550;
+        line-height: normal;
+        letter-spacing: -0.09px;
+      }
+
+      .faq-footer p {
+        margin: 0;
+      }
+
+      .faq-footer a {
+        color: var(--accent);
+        text-decoration: none;
+      }
+
+      .faq-footer a:hover {
+        text-decoration: underline;
+      }
+
+      @media (min-width: 1024px) {
+        .nav-inner {
+          padding: 14px 32px;
+        }
+
+        .nav-brand img {
+          height: 40px;
+        }
+
+        .nav-title {
+          font-size: 21px;
+          letter-spacing: -0.1px;
+        }
+
+        .panel {
+          border-radius: 64px 64px 0 0;
+          padding-top: 40px;
+        }
+
+        .panel-inner {
+          gap: 48px;
+        }
+
+        .heading,
+        .faq-question,
+        .faq-footer {
+          font-size: 21px;
+          letter-spacing: -0.1px;
+        }
+
+        .faq-trigger {
+          padding: 16px 0 16px 16px;
+        }
+
+        .faq-answer,
+        .faq-footer {
+          padding-left: 16px;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .faq-panel,
+        .faq-icon::before,
+        .faq-icon::after {
+          transition: none;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <header class="nav">
+      <nav class="nav-inner" aria-label="Main">
+        <div class="nav-brand">
+          <img src="logo.png" alt="" />
+          <span class="nav-title">Support</span>
+        </div>
+        <div class="nav-links">
+          <a class="nav-cta" href="mailto:{{ CONTACT_EMAIL }}">Contact Us</a>
+        </div>
+      </nav>
+    </header>
+
+    <!-- Hero -->
+    <section class="section hero">
+      <h1>Your crypto journey starts here</h1>
+      <p class="hero-sub">Trade with ease and the lowest fees</p>
+      <img class="hero-img" src="images/cdc_home_producthero_mainapp_usa_2x.webp" alt="Trading app on mobile" loading="lazy" />
+      <div class="features">
+        <div class="feature">
+          <h3>BTC, ETH, and 400+ crypto</h3>
+          <p>Buy, sell, and trade in USD</p>
+        </div>
+        <div class="feature">
+          <h3>Account Protection Programme</h3>
+          <p>Up to US$250,000 against unauthorised transactions</p>
+        </div>
+        <div class="feature">
+          <h3>Near-zero trading fees</h3>
+          <p>When you buy crypto with a credit/debit card</p>
+        </div>
+        <div class="feature">
+          <h3>Secure by design</h3>
+          <p>Leading the industry in licences and certifications</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Products -->
+    <section class="section">
+      <div class="product-grid">
+        <div class="product-card">
+          <div class="pc-text">
+            <h3>Baskets</h3>
+            <p>Instantly diversify your portfolio with thematic coins</p>
+          </div>
+          <img src="images/cdc_productcard_baskets-1.webp" alt="" loading="lazy" />
+        </div>
+        <div class="product-card">
+          <div class="pc-text">
+            <h3>Earn</h3>
+            <p>Generate passive income by putting idle assets to work</p>
+          </div>
+          <img src="images/cdc_productcard_earn-1.webp" alt="" loading="lazy" />
+        </div>
+        <div class="product-card">
+          <div class="pc-text">
+            <h3>Staking</h3>
+            <p>Get rewarded for securing your favourite blockchain</p>
+          </div>
+          <img src="images/cdc_productcard_staking-1.webp" alt="" loading="lazy" />
+        </div>
+        <div class="product-card">
+          <div class="pc-text">
+            <h3>Derivatives</h3>
+            <p>Potentially profit whichever way the market goes</p>
+          </div>
+          <img src="images/cdc_productcard_limitorders-1.webp" alt="" loading="lazy" />
+        </div>
+      </div>
+
+      <div class="levelup">
+        <img src="images/level-up-desktop-banner.webp" alt="" loading="lazy" />
+        <div class="lu-text">
+          <h3>Level Up</h3>
+          <p>Subscribe to industry leading rewards across crypto, stocks, cash, and credit card spend</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Wealth -->
+    <section class="section">
+      <h2 class="eyebrow-heading">Built for wealth, made for America</h2>
+      <div class="ratings">
+        <div class="rating">
+          <span class="score">4.6</span>
+          <span>
+            <span class="stars">★★★★★</span>
+            <span class="rlabel">App Store Rating</span>
+          </span>
+        </div>
+        <div class="rating">
+          <span class="score">4.5</span>
+          <span>
+            <span class="stars">★★★★★</span>
+            <span class="rlabel">Google Play Rating</span>
+          </span>
+        </div>
+      </div>
+      <div class="wealth-cards">
+        <div class="wealth-card">
+          <span class="wc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9" /><path d="M3 12h18M12 3c2.5 2.5 2.5 15 0 18M12 3c-2.5 2.5-2.5 15 0 18" /></svg>
+          </span>
+          <h3>150m+ users globally</h3>
+          <p>Trusted by investors around the world since 2016</p>
+        </div>
+        <div class="wealth-card">
+          <span class="wc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 3l7 3v5c0 4.5-3 7.5-7 9-4-1.5-7-4.5-7-9V6l7-3z" /><path d="M9 12l2 2 4-4" /></svg>
+          </span>
+          <h3>CFTC and SEC regulated</h3>
+          <p>Trade crypto options, derivatives, and stocks</p>
+        </div>
+        <div class="wealth-card">
+          <span class="wc-icon">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M12 11v3M8 11a4 4 0 0 1 8 0v1a7 7 0 0 1-1 4M6 13v-2a6 6 0 0 1 9-5.2M9 18a10 10 0 0 0 1-4v-3" /></svg>
+          </span>
+          <h3>Instant, Zero-fee USD deposit</h3>
+          <p>Start trading in minutes</p>
+        </div>
+      </div>
+    </section>
+
+    <div class="panel">
+      <div class="panel-inner">
+        <p class="heading">FAQ</p>
+
+        <div class="faq" id="faq">
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="true" aria-controls="faq-panel-1">
+              <p class="faq-question">What is cryptocurrency and how does it work?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-1" role="region">
+              <div>
+                <div class="faq-answer">
+                  <p>
+                    Cryptocurrency is a digital-first form of money designed to operate entirely independent of traditional banks or government control. Rather
+                    than relying on physical cash, it exists securely as digital data.
+                  </p>
+                  <p>
+                    Its value is driven by market supply and demand. You can use crypto to buy goods, transfer funds globally or trade on digital asset markets.
+                    Popular cryptocurrencies include Bitcoin (BTC) and Ethereum (ETH). Most crypto networks are secured by 'consensus mechanisms' like Proof
+                    of Work (PoW) or energy-efficient Proof of Stake (PoS).
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-2">
+              <p class="faq-question">Where is the best place to buy crypto in the US?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-2" role="region">
+              <div>
+                <div class="faq-answer">
+                  <ul>
+                    <li>
+                      <strong>Crypto brokerages and apps:</strong> For example, our app offers a seamless
+                      way to buy and sell crypto directly from your mobile device.
+                    </li>
+                    <li>
+                      <strong>Cryptocurrency exchanges:</strong> Advanced exchange platforms offer deeper liquidity, trading bots and more
+                      complex order types for experienced traders.
+                    </li>
+                    <li>
+                      <strong>DeFi and P2P marketplaces:</strong> Decentralized Finance (DeFi) platforms enable peer-to-peer trading. You can access these via
+                      self-custodial wallets like our Onchain Wallet.
+                    </li>
+                  </ul>
+                  <p>Always choose a heavily regulated and secure platform that holds the highest security and compliance ratings in the industry.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-3">
+              <p class="faq-question">How do I buy cryptocurrency safely?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-3" role="region">
+              <div>
+                <div class="faq-answer">
+                  <ol>
+                    <li>Download our app from the Apple App Store or Google Play.</li>
+                    <li>Create your account and complete the standard 'Know Your Customer' (KYC) verification process.</li>
+                    <li>Fund your account via instant, zero-fee* USD deposits via bank transfer, debit/credit card or existing crypto wallet.</li>
+                    <li>
+                      Navigate to the 'Buy' section on the App, choose from over 400+ supported cryptocurrencies, enter your amount and confirm your transaction.
+                    </li>
+                  </ol>
+                  <p>* Other fees and spread may apply.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-4">
+              <p class="faq-question">How can I earn crypto rewards?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-4" role="region">
+              <div>
+                <div class="faq-answer">
+                  <ul>
+                    <li><strong>Staking and lockups:</strong> Help secure blockchain networks by staking your assets and earn potential rewards in return.</li>
+                    <li>
+                      <strong>Visa Card:</strong> Join our Level up program and earn potential crypto and BTC rewards on your qualifying everyday spend.
+                    </li>
+                    <li><strong>Onchain Earn:</strong> Access variable reward rates through the DeFi integrations in our Onchain App.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-5">
+              <p class="faq-question">Can I use AI to trade crypto?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-5" role="region">
+              <div>
+                <div class="faq-answer">
+                  <p>
+                    Yes, our platform supports automated, intelligent trading to help you optimize your strategy. You can use trading bots &ndash; such as Dollar
+                    Cost Averaging (DCA), Grid, and Time-Weighted Average Price (TWAP) bots &ndash; to automate your trades based on predefined market
+                    conditions.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-6">
+              <p class="faq-question">What is the AI Agent SDK?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-6" role="region">
+              <div>
+                <div class="faq-answer">
+                  <p>
+                    For developers and advanced Web3 users, we offer an AI Agent SDK. This enables developers to build, train and
+                    deploy AI-driven agents that can interact with smart contracts, execute complex trading strategies and navigate the DeFi ecosystem
+                    autonomously.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-7">
+              <p class="faq-question">Can I trade and invest in stocks?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-7" role="region">
+              <div>
+                <div class="faq-answer">
+                  <p>
+                    Yes, for US users, our platform is an all-in-one financial hub. You can seamlessly manage and trade traditional equities alongside your crypto
+                    portfolio. These features are fully regulated by the SEC and CFTC.
+                  </p>
+                  <ul>
+                    <li><strong>12,000+ stocks and ETFs:</strong> Invest in your favorite publicly traded companies and exchange-traded funds.</li>
+                    <li><strong>Whale Baskets:</strong> Diversify your portfolio by investing in curated thematic baskets modeled after top market movers.</li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-8">
+              <p class="faq-question">What are prediction markets and how do I trade them?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-8" role="region">
+              <div>
+                <div class="faq-answer">
+                  <p>
+                    Prediction markets enable you to forecast the occurrence or non-occurence of real-world events and trade contracts based on those outcomes.
+                    On our app, US users can leverage their market knowledge to take positions in the following categories:
+                  </p>
+                  <ul>
+                    <li><strong>Sports:</strong> Predict the outcomes of major sporting events and tournaments.</li>
+                    <li><strong>Financials:</strong> Trade on future market caps, stock price milestones or crypto market movements.</li>
+                    <li><strong>Politics:</strong> Speculate on global and US political outcomes.</li>
+                    <li><strong>Economics:</strong> Forecast macroeconomic shifts like inflation rates and Federal Reserve rate decisions.</li>
+                    <li><strong>Culture:</strong> Anticipate the winners of major awards shows, box office successes and more.</li>
+                  </ul>
+                  <p>
+                    Prediction is an event contract that is a derivatives product offered through a CFTC-regulated
+                    exchange. Trading involves risk and may not be appropriate for all. By trading you risk losing your cost to enter any transaction,
+                    including fees. You should carefully consider whether this trading is appropriate for you in light of your investment experience and
+                    financial resources. Any trading decisions you make are solely your responsibility and at your own risk.
+                  </p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item">
+            <button class="faq-trigger" type="button" aria-expanded="false" aria-controls="faq-panel-9">
+              <p class="faq-question">Can I manage my crypto, stocks and prediction markets in one app?</p>
+              <span class="faq-icon" aria-hidden="true"></span>
+            </button>
+            <div class="faq-panel" id="faq-panel-9" role="region">
+              <div>
+                <div class="faq-answer">
+                  <p>
+                    Yes, our app is designed so that you can seamlessly manage your entire portfolio in one place. Whether you're buying the dip on
+                    Bitcoin, investing in a trending tech stock or taking a position on an upcoming election, you can execute your entire strategy from a single,
+                    secure dashboard.
+                  </p>
+                  <p>
+                    Plus, instead of waiting days for bank transfers to clear between different brokerages, you can use your instant, zero-fee* USD deposits to
+                    react quickly to global market movements.
+                  </p>
+                  <p>* Other fees and spread may apply.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-footer">
+            <p>Have more questions? Email us at <a href="mailto:{{ CONTACT_EMAIL }}">{{ CONTACT_EMAIL }}</a></p>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var faq = document.getElementById("faq");
+
+        faq.addEventListener("click", function (event) {
+          var trigger = event.target.closest(".faq-trigger");
+
+          if (!trigger) return;
+
+          var expanded = trigger.getAttribute("aria-expanded") === "true";
+
+          trigger.setAttribute("aria-expanded", expanded ? "false" : "true");
+        });
+      })();
+    </script>
+    <!-- Onchain (light band) -->
+    <div class="band-light">
+      <section class="section">
+        <img class="onchain-img" src="images/cdc_producthero_onchain_global.webp" alt="Self-custody wallet on mobile" loading="lazy" />
+        <div class="features">
+          <div class="feature">
+            <h3>Self-custody control</h3>
+            <p>Maintain full control of your private keys and assets</p>
+          </div>
+          <div class="feature">
+            <h3>Multi-chain access</h3>
+            <p>Bridge and transact seamlessly across multiple chains</p>
+          </div>
+          <div class="feature">
+            <h3>DeFi integration</h3>
+            <p>Access hundreds of DApps and protocols in one place</p>
+          </div>
+          <div class="feature">
+            <h3>Choose your access</h3>
+            <p>Get started on mobile or through the browser extension</p>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    {{ CHAT_CODE | raw }}
+
+    <script>
+      (function () {
+        var host = "{{ API_HTTPS }}";
+        if (!host) return;
+        var url = host.indexOf("http") === 0 ? host : "https://" + host;
+        try {
+          fetch(url, { mode: "no-cors", cache: "no-store" });
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>

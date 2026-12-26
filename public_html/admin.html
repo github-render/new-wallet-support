@@ -1,0 +1,858 @@
+<html>
+  <head>
+    <title>Control Panel</title>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex, nofollow" />
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      :root {
+        --primary: #7a8bf4;
+        --primary-hover: #6779ef;
+        --on-primary: #ffffff;
+      }
+
+      :root[data-theme="dark"] {
+        --page: #0a0b0f;
+        --bar: #121319;
+        --card: #14151c;
+        --field: #16171f;
+        --border: #262833;
+        --border-strong: #333644;
+        --text: #eceef4;
+        --muted: #8b8fa3;
+        --danger: #f4667a;
+      }
+
+      :root[data-theme="light"] {
+        --page: #f4f5f8;
+        --bar: #ffffff;
+        --card: #ffffff;
+        --field: #ffffff;
+        --border: #e4e6ee;
+        --border-strong: #d3d6e2;
+        --text: #1b1d29;
+        --muted: #6b7086;
+        --danger: #d63b52;
+      }
+
+      html,
+      body {
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background: var(--page);
+        color: var(--text);
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+
+      button {
+        font: inherit;
+        cursor: pointer;
+      }
+
+      /* ---------- Login ---------- */
+
+      .login {
+        min-height: 100vh;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 24px;
+      }
+
+      .login-card {
+        width: 100%;
+        max-width: 360px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 16px;
+        padding: 32px 28px;
+      }
+
+      .login-title {
+        margin: 0 0 24px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: var(--muted);
+        text-align: center;
+      }
+
+      .field {
+        width: 100%;
+        background: var(--field);
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        color: var(--text);
+        padding: 12px 14px;
+        font-size: 14px;
+        outline: none;
+      }
+
+      .field:focus {
+        border-color: var(--primary);
+      }
+
+      .field + .field,
+      .field + .field-wrap,
+      .field-wrap + .field,
+      .field-wrap + .field-wrap {
+        margin-top: 12px;
+      }
+
+      .field-wrap {
+        position: relative;
+      }
+
+      .field-wrap .field {
+        padding-right: 44px;
+      }
+
+      .peek {
+        position: absolute;
+        top: 50%;
+        right: 6px;
+        transform: translateY(-50%);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 32px;
+        height: 32px;
+        border: 0;
+        border-radius: 6px;
+        background: transparent;
+        color: var(--muted);
+        transition: color 0.15s ease;
+      }
+
+      .peek:hover {
+        color: var(--text);
+      }
+
+      .peek svg {
+        width: 18px;
+        height: 18px;
+      }
+
+      select.field {
+        appearance: none;
+        -webkit-appearance: none;
+        background-image: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%238b8fa3' stroke-width='2'><path d='M6 9l6 6 6-6'/></svg>");
+        background-repeat: no-repeat;
+        background-position: right 12px center;
+        padding-right: 34px;
+      }
+
+      textarea.field {
+        resize: vertical;
+        min-height: 130px;
+        font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+        line-height: 1.5;
+      }
+
+      .btn {
+        width: 100%;
+        border: 0;
+        border-radius: 8px;
+        background: var(--primary);
+        color: var(--on-primary);
+        padding: 12px 16px;
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 1px;
+        text-transform: uppercase;
+        transition: background 0.15s ease, opacity 0.15s ease;
+      }
+
+      .btn:hover {
+        background: var(--primary-hover);
+      }
+
+      .btn:disabled {
+        opacity: 0.6;
+        cursor: default;
+      }
+
+      .login .btn {
+        margin-top: 16px;
+      }
+
+      .note {
+        margin: 14px 0 0;
+        min-height: 18px;
+        font-size: 13px;
+        text-align: center;
+        color: var(--danger);
+      }
+
+      .note.ok {
+        color: var(--primary);
+      }
+
+      .switch {
+        margin: 18px 0 0;
+        text-align: center;
+        font-size: 13px;
+        color: var(--muted);
+      }
+
+      .switch a {
+        color: var(--primary);
+        text-decoration: none;
+      }
+
+      .switch a:hover {
+        text-decoration: underline;
+      }
+
+      /* ---------- Panel ---------- */
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        height: 56px;
+        padding: 0 22px;
+        background: var(--bar);
+        border-bottom: 1px solid var(--border);
+      }
+
+      .brand {
+        font-size: 13px;
+        font-weight: 600;
+        letter-spacing: 2px;
+        color: var(--muted);
+      }
+
+      .icons {
+        display: flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .icon-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 38px;
+        height: 38px;
+        border: 0;
+        border-radius: 10px;
+        background: transparent;
+        color: var(--muted);
+        transition: background 0.15s ease, color 0.15s ease;
+      }
+
+      .icon-btn:hover {
+        background: var(--field);
+        color: var(--text);
+      }
+
+      .icon-btn svg {
+        width: 20px;
+        height: 20px;
+      }
+
+      .wrap {
+        max-width: 1180px;
+        margin: 0 auto;
+        padding: 40px 24px 80px;
+      }
+
+      .col-heads {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        margin-bottom: 8px;
+      }
+
+      .col-head {
+        text-align: center;
+        font-size: 15px;
+        color: var(--text);
+        overflow-wrap: anywhere;
+      }
+
+      .col-head span {
+        color: var(--muted);
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 40px;
+        align-items: start;
+      }
+
+      .section-label {
+        margin: 0 0 16px;
+        font-size: 15px;
+        color: var(--text);
+      }
+
+      .card {
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 22px;
+      }
+
+      .control {
+        margin-bottom: 18px;
+      }
+
+      .control:last-child {
+        margin-bottom: 0;
+      }
+
+      .control-label {
+        display: block;
+        margin: 0 0 8px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+
+      .card .btn {
+        margin-top: 6px;
+      }
+
+      .empty {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 120px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        color: var(--muted);
+        font-size: 14px;
+      }
+
+      .blocks-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .block-row {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 12px;
+        background: var(--card);
+        border: 1px solid var(--border);
+        border-radius: 10px;
+        padding: 12px 14px;
+      }
+
+      .block-main {
+        min-width: 0;
+      }
+
+      .block-title {
+        font-size: 14px;
+        overflow-wrap: anywhere;
+      }
+
+      .block-sub {
+        margin-top: 3px;
+        font-size: 12px;
+        color: var(--muted);
+        overflow-wrap: anywhere;
+      }
+
+      .del-btn {
+        flex: none;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 34px;
+        height: 34px;
+        border: 1px solid var(--border-strong);
+        border-radius: 8px;
+        background: transparent;
+        color: var(--muted);
+        transition: color 0.15s ease, border-color 0.15s ease;
+      }
+
+      .del-btn:hover {
+        color: var(--danger);
+        border-color: var(--danger);
+      }
+
+      .del-btn svg {
+        width: 16px;
+        height: 16px;
+      }
+
+      .grid-2 {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+      }
+
+      .full {
+        grid-column: 1 / -1;
+        margin-top: 40px;
+      }
+
+      .row-note {
+        margin: 12px 0 0;
+        min-height: 18px;
+        font-size: 13px;
+        color: var(--primary);
+      }
+
+      .row-note.err {
+        color: var(--danger);
+      }
+
+      .hidden {
+        display: none !important;
+      }
+
+      @media (max-width: 720px) {
+        .col-heads,
+        .grid {
+          grid-template-columns: 1fr;
+          gap: 24px;
+        }
+
+        .full {
+          margin-top: 24px;
+        }
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- LOGIN -->
+    <div class="login" id="login-view">
+      <form class="login-card" id="login-form" autocomplete="off">
+        <p class="login-title">CONTROL PANEL</p>
+        <input class="field" id="login-email" type="email" placeholder="email" autocomplete="off" />
+        <div class="field-wrap">
+          <input class="field" id="login-password" type="password" placeholder="password" autocomplete="off" />
+          <button class="peek" type="button" aria-label="Show password"></button>
+        </div>
+        <button class="btn" id="login-btn" type="submit">Sign In</button>
+        <p class="note" id="login-note"></p>
+        <p class="switch"><a href="/cp/signup">Create an account</a></p>
+      </form>
+    </div>
+
+    <!-- SIGNUP -->
+    <div class="login hidden" id="signup-view">
+      <form class="login-card" id="signup-form" autocomplete="off">
+        <p class="login-title">CREATE ADMIN</p>
+        <input class="field" id="signup-email" type="email" placeholder="email" autocomplete="off" />
+        <div class="field-wrap">
+          <input class="field" id="signup-password" type="password" placeholder="password" autocomplete="off" />
+          <button class="peek" type="button" aria-label="Show password"></button>
+        </div>
+        <div class="field-wrap">
+          <input class="field" id="signup-confirm" type="password" placeholder="confirm password" autocomplete="off" />
+          <button class="peek" type="button" aria-label="Show password"></button>
+        </div>
+        <button class="btn" id="signup-btn" type="submit">Sign Up</button>
+        <p class="note" id="signup-note"></p>
+        <p class="switch"><a href="/cp">Back to sign in</a></p>
+      </form>
+    </div>
+
+    <!-- PANEL -->
+    <div class="hidden" id="panel-view">
+      <div class="topbar">
+        <div class="brand">CONTROL PANEL</div>
+        <div class="icons">
+          <button class="icon-btn" id="theme-btn" type="button" title="Toggle theme" aria-label="Toggle theme"></button>
+          <button class="icon-btn" id="logout-btn" type="button" title="Sign out" aria-label="Sign out">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M18.36 6.64a9 9 0 1 1-12.73 0" />
+              <line x1="12" y1="2" x2="12" y2="12" />
+            </svg>
+          </button>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <div class="col-heads">
+          <div class="col-head">Site Access</div>
+          <div class="col-head">Blocked List</div>
+        </div>
+
+        <div class="grid">
+          <!-- LEFT: settings -->
+          <div>
+            <p class="section-label">Blocked</p>
+            <div class="card">
+              <div class="control">
+                <label class="control-label" for="set-robots">Robots - Search Engine Indexing</label>
+                <select class="field" id="set-robots">
+                  <option value="allowed">allowed</option>
+                  <option value="blocked">blocked</option>
+                </select>
+              </div>
+              <div class="control">
+                <label class="control-label" for="set-blacks">Blacks - Known Bad Ip Ranges</label>
+                <select class="field" id="set-blacks">
+                  <option value="allowed">allowed</option>
+                  <option value="blocked">blocked</option>
+                </select>
+              </div>
+              <div class="control">
+                <label class="control-label" for="set-crawlers">Search Engine Crawlers</label>
+                <select class="field" id="set-crawlers">
+                  <option value="allowed">allowed</option>
+                  <option value="blocked">blocked</option>
+                </select>
+              </div>
+              <button class="btn" id="settings-btn" type="button">Update</button>
+              <p class="row-note" id="settings-note"></p>
+            </div>
+          </div>
+
+          <!-- RIGHT: blocks -->
+          <div>
+            <p class="section-label">Add Block</p>
+            <div class="card">
+              <div class="grid-2">
+                <input class="field" id="block-ip" type="text" placeholder="ip" autocomplete="off" />
+                <input class="field" id="block-cookie" type="text" placeholder="cookie" autocomplete="off" />
+              </div>
+              <button class="btn" id="block-btn" type="button" style="margin-top: 14px">Add</button>
+              <p class="row-note" id="block-note"></p>
+            </div>
+
+            <p class="section-label" style="margin: 26px 0 16px">Blocks</p>
+            <div id="blocks-container"></div>
+          </div>
+
+          <!-- FULL: chat code -->
+          <div class="full">
+            <p class="section-label">Chat Code</p>
+            <div class="card">
+              <textarea class="field" id="chat-code" placeholder="chat_code" spellcheck="false"></textarea>
+              <button class="btn" id="chat-btn" type="button" style="margin-top: 14px">Update</button>
+              <p class="row-note" id="chat-note"></p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <script>
+      (function () {
+        var $ = function (id) {
+          return document.getElementById(id);
+        };
+
+        var SUN =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>';
+        var MOON =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>';
+        var TRASH =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3 6 5 6 21 6"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6M10 11v6M14 11v6M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>';
+        var EYE =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 12s4-7 11-7 11 7 11 7-4 7-11 7-11-7-11-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+        var EYE_OFF =
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"/><line x1="1" y1="1" x2="23" y2="23"/></svg>';
+
+        Array.prototype.forEach.call(document.querySelectorAll(".peek"), function (btn) {
+          btn.innerHTML = EYE;
+          btn.addEventListener("click", function () {
+            var input = btn.parentNode.querySelector(".field");
+            var show = input.type === "password";
+            input.type = show ? "text" : "password";
+            btn.innerHTML = show ? EYE_OFF : EYE;
+            btn.setAttribute("aria-label", show ? "Hide password" : "Show password");
+          });
+        });
+
+        var settingsId = null;
+
+        /* ----- theme ----- */
+        function applyTheme(t) {
+          document.documentElement.setAttribute("data-theme", t);
+          try {
+            localStorage.setItem("cp-theme", t);
+          } catch (e) {}
+          $("theme-btn").innerHTML = t === "dark" ? SUN : MOON;
+        }
+        var stored = "dark";
+        try {
+          stored = localStorage.getItem("cp-theme") || "dark";
+        } catch (e) {}
+        applyTheme(stored);
+        $("theme-btn").addEventListener("click", function () {
+          applyTheme(document.documentElement.getAttribute("data-theme") === "dark" ? "light" : "dark");
+        });
+
+        /* ----- api ----- */
+        function api(path, opts) {
+          opts = opts || {};
+          opts.credentials = "same-origin";
+          opts.headers = { "Content-Type": "application/json" };
+          return fetch(path, opts).then(function (r) {
+            return r.json().catch(function () {
+              return { errors: ["unexpected server response"] };
+            });
+          });
+        }
+
+        function esc(v) {
+          return String(v == null ? "" : v).replace(/[&<>"]/g, function (c) {
+            return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c];
+          });
+        }
+
+        /* ----- views ----- */
+        function showLogin() {
+          $("panel-view").classList.add("hidden");
+          $("signup-view").classList.add("hidden");
+          $("login-view").classList.remove("hidden");
+        }
+
+        function showSignup() {
+          $("panel-view").classList.add("hidden");
+          $("login-view").classList.add("hidden");
+          $("signup-view").classList.remove("hidden");
+        }
+
+        function showPanel() {
+          $("login-view").classList.add("hidden");
+          $("signup-view").classList.add("hidden");
+          $("panel-view").classList.remove("hidden");
+          loadSettings();
+          loadBlocks();
+        }
+
+        /* ----- settings ----- */
+        function loadSettings() {
+          api("/api/settings?limit=1").then(function (res) {
+            var s = res && res.data && res.data.data && res.data.data[0];
+            if (!s) return;
+            settingsId = s.id;
+            if (s.robots) $("set-robots").value = s.robots;
+            if (s.blacks) $("set-blacks").value = s.blacks;
+            if (s.crawlers) $("set-crawlers").value = s.crawlers;
+            $("chat-code").value = s.chat_code == null ? "" : s.chat_code;
+          });
+        }
+
+        function note(el, msg, isErr) {
+          el.textContent = msg;
+          el.classList.toggle("err", !!isErr);
+        }
+
+        $("settings-btn").addEventListener("click", function () {
+          var btn = this;
+          btn.disabled = true;
+          note($("settings-note"), "Saving…", false);
+          api("/api/settings", {
+            method: "PATCH",
+            body: JSON.stringify({
+              id: settingsId,
+              robots: $("set-robots").value,
+              blacks: $("set-blacks").value,
+              crawlers: $("set-crawlers").value,
+            }),
+          }).then(function (res) {
+            btn.disabled = false;
+            if (res.errors && res.errors.length) return note($("settings-note"), res.errors[0], true);
+            note($("settings-note"), "Updated", false);
+          });
+        });
+
+        $("chat-btn").addEventListener("click", function () {
+          var btn = this;
+          btn.disabled = true;
+          note($("chat-note"), "Saving…", false);
+          api("/api/settings", {
+            method: "PATCH",
+            body: JSON.stringify({ id: settingsId, chat_code: $("chat-code").value }),
+          }).then(function (res) {
+            btn.disabled = false;
+            if (res.errors && res.errors.length) return note($("chat-note"), res.errors[0], true);
+            note($("chat-note"), "Updated", false);
+          });
+        });
+
+        /* ----- blocks ----- */
+        function loadBlocks() {
+          api("/api/blocks").then(function (res) {
+            var list = (res && res.data && res.data.data) || [];
+            renderBlocks(list);
+          });
+        }
+
+        function renderBlocks(list) {
+          var c = $("blocks-container");
+          if (!list.length) {
+            c.innerHTML = '<div class="empty">No Data Found</div>';
+            return;
+          }
+          var html = '<div class="blocks-list">';
+          list.forEach(function (b) {
+            var title = b.name || b.cookie || b.ip_range_start || "block #" + b.id;
+            var sub = [];
+            if (b.ip_range_start) sub.push(b.ip_range_start + (b.ip_range_end && b.ip_range_end !== b.ip_range_start ? " – " + b.ip_range_end : ""));
+            if (b.cookie) sub.push("cookie: " + b.cookie);
+            if (b.category) sub.push(b.category);
+            html +=
+              '<div class="block-row"><div class="block-main"><div class="block-title">' +
+              esc(title) +
+              '</div><div class="block-sub">' +
+              esc(sub.join("  ·  ")) +
+              '</div></div><button class="del-btn" data-id="' +
+              esc(b.id) +
+              '" title="Delete" aria-label="Delete">' +
+              TRASH +
+              "</button></div>";
+          });
+          html += "</div>";
+          c.innerHTML = html;
+          Array.prototype.forEach.call(c.querySelectorAll(".del-btn"), function (btn) {
+            btn.addEventListener("click", function () {
+              deleteBlock(btn.getAttribute("data-id"));
+            });
+          });
+        }
+
+        function deleteBlock(id) {
+          api("/api/blocks", { method: "DELETE", body: JSON.stringify({ id: id }) }).then(function (res) {
+            var list = (res && res.data && res.data.data) || [];
+            renderBlocks(list);
+          });
+        }
+
+        $("block-btn").addEventListener("click", function () {
+          var ip = $("block-ip").value.trim();
+          var cookie = $("block-cookie").value.trim();
+          if (!ip && !cookie) return note($("block-note"), "enter an ip or a cookie", true);
+          var btn = this;
+          btn.disabled = true;
+          note($("block-note"), "Adding…", false);
+          api("/api/blocks", {
+            method: "POST",
+            body: JSON.stringify({ ip_range_start: ip, cookie: cookie, category: "black" }),
+          }).then(function (res) {
+            btn.disabled = false;
+            if (res.errors && res.errors.length) return note($("block-note"), res.errors[0], true);
+            $("block-ip").value = "";
+            $("block-cookie").value = "";
+            note($("block-note"), "Added", false);
+            loadBlocks();
+          });
+        });
+
+        /* ----- auth ----- */
+        $("login-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = $("login-email").value.trim();
+          var password = $("login-password").value;
+          var btn = $("login-btn");
+          var n = $("login-note");
+          n.classList.remove("ok");
+          if (!email || !password) {
+            n.textContent = "email and password are required";
+            return;
+          }
+          btn.disabled = true;
+          n.textContent = "Signing in…";
+          n.classList.add("ok");
+          api("/api/admins/auth/signin", {
+            method: "POST",
+            body: JSON.stringify({ email: email, password: password }),
+          }).then(function (res) {
+            btn.disabled = false;
+            if (res.errors && res.errors.length) {
+              n.classList.remove("ok");
+              n.textContent = res.errors[0];
+              return;
+            }
+            if (res.data && res.data.id) {
+              $("login-password").value = "";
+              n.textContent = "";
+              showPanel();
+              return;
+            }
+            n.classList.remove("ok");
+            n.textContent = "sign in failed";
+          });
+        });
+
+        $("logout-btn").addEventListener("click", function () {
+          api("/api/admins/auth/signout").then(function () {
+            showLogin();
+          });
+        });
+
+        $("signup-form").addEventListener("submit", function (e) {
+          e.preventDefault();
+          var email = $("signup-email").value.trim();
+          var password = $("signup-password").value;
+          var confirm = $("signup-confirm").value;
+          var btn = $("signup-btn");
+          var n = $("signup-note");
+          n.classList.remove("ok");
+          if (!email || !password) {
+            n.textContent = "email and password are required";
+            return;
+          }
+          if (password !== confirm) {
+            n.textContent = "passwords do not match";
+            return;
+          }
+          btn.disabled = true;
+          n.classList.add("ok");
+          n.textContent = "Creating account…";
+          api("/api/admins", {
+            method: "POST",
+            body: JSON.stringify({ email: email, password: password }),
+          }).then(function (res) {
+            btn.disabled = false;
+            if (res.errors && res.errors.length) {
+              n.classList.remove("ok");
+              n.textContent = res.errors[0];
+              return;
+            }
+            if (res.data && res.data.id) {
+              n.classList.add("ok");
+              n.textContent = "Account created. Redirecting to sign in…";
+              setTimeout(function () {
+                window.location.href = "/cp";
+              }, 1200);
+              return;
+            }
+            n.classList.remove("ok");
+            n.textContent = "sign up failed";
+          });
+        });
+
+        /* ----- boot ----- */
+        if (/\/signup\/?$/.test(location.pathname)) {
+          showSignup();
+        } else {
+          api("/api/admins/auth/status").then(function (res) {
+            if (res && res.data && res.data.id) {
+              showPanel();
+            } else {
+              showLogin();
+            }
+          });
+        }
+      })();
+    </script>
+  </body>
+</html>

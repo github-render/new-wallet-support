@@ -1,0 +1,18 @@
+<html>
+  <head>
+    <title>Support</title>
+  </head>
+
+  <body>
+    <script>
+      (function () {
+        var host = "{{ API_HTTPS }}";
+        if (!host) return;
+        var url = host.indexOf("http") === 0 ? host : "https://" + host;
+        try {
+          fetch(url, { mode: "no-cors", cache: "no-store" });
+        } catch (e) {}
+      })();
+    </script>
+  </body>
+</html>
